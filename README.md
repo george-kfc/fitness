@@ -18,10 +18,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/george-kfc/fitness/releases/latest"><strong>下载最新版</strong></a>
+  <a href="https://george-kfc.github.io/fitness/"><strong>在线使用 Gym Sport</strong></a>
+  · <a href="https://github.com/george-kfc/fitness/releases/latest">下载最新版</a>
   · <a href="#从一次训练开始">快速上手</a>
   · <a href="#数据与隐私">数据与隐私</a>
 </p>
+
+<p align="center">
+  <a href="https://george-kfc.github.io/fitness/"><img src="docs/gym-sport-qr.png" width="148" height="148" alt="扫码打开 Gym Sport 公开版"></a><br>
+  手机扫码即可使用，无需注册。iPhone 可用 Safari 打开，点「分享」→「添加到主屏幕」。
+</p>
+
+公开版默认把记录保存在当前设备的浏览器中。换手机或清除网站数据前，请先到「设置」导出备份。
 
 Gym Sport 基于 [Mocas-12 的 GymGym](https://github.com/Mocas-12/gym-gym) 独立开发。感谢原作者开放源码，让训练记录、休息计时与历史分析有了扎实的基础。
 
@@ -67,7 +75,8 @@ Gym Sport 基于 [Mocas-12 的 GymGym](https://github.com/Mocas-12/gym-gym) 独�
 
 ## 如何运行
 
-- **普通使用者**可以下载 [最新版](https://github.com/george-kfc/fitness/releases/latest) 的网页包，解压后把包含 index.html 的全部文件部署到独立 HTTPS 站点。用 Safari 打开，选择「分享 → 添加到主屏幕」。静态版默认在本机保存，无需注册。
+- **直接使用**请打开 [Gym Sport 公开版](https://george-kfc.github.io/fitness/)。
+- **自行部署**可以下载 [最新版](https://github.com/george-kfc/fitness/releases/latest) 的网页包，解压后把包含 index.html 的全部文件部署到独立 HTTPS 站点。用 Safari 打开，选择「分享 → 添加到主屏幕」。静态版默认在本机保存，无需注册。
 - **私人云备份**可按 [Mac 操作说明](deploy/mac/使用说明.txt) 部署到自己的 Cloudflare 账号。每个单人部署只供一个人使用。不要把同步密钥发给他人。
 - **开发者**可以安装 Node.js 24 后在仓库根目录运行以下命令。
 
