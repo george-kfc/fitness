@@ -1,0 +1,21 @@
+name = "gym-sport-backend"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 允许的前端来源（逗号分隔）。改了要重新 deploy。
+[vars]
+ORIGINS = "https://example.com,http://localhost:5173,http://localhost:4173"
+VAPID_SUB = "https://example.com/gym-gym/"
+
+# KV 存储：替换为自己的命名空间 ID
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
+
+[[durable_objects.bindings]]
+name = "USERS"
+class_name = "GymUser"
+
+[[migrations]]
+tag = "v1-users"
+new_sqlite_classes = ["GymUser"]

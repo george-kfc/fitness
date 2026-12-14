@@ -1,0 +1,223 @@
+.ref-home,
+.ref-dialog,
+.ref-sets {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ref-home.card {
+  padding: 8px 14px 14px;
+  margin-bottom: 14px;
+}
+.ref-home button,
+.ref-dialog button:not(.chip, .btn) {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.ref-home .ref-search {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 2px 0 10px;
+}
+.ref-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ref-options button {
+  display: flex;
+  align-items: center;
+  flex: 1 0 120px;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-2);
+  font-weight: 600;
+}
+.ref-options small {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 400;
+}
+.ref-options span:last-child {
+  font-size: 18px;
+}
+button.ref-shortcut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.ref-shortcut span {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.ref-dialog {
+  color: var(--text);
+  background: var(--bg);
+  width: 100%;
+  max-width: 560px;
+  height: 100%;
+  max-height: 100%;
+  margin: auto;
+  padding: 0;
+  border: none;
+  overscroll-behavior: contain;
+}
+.ref-dialog::backdrop {
+  background: #0009;
+}
+.ref-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  padding: calc(5px + var(--safe-t)) 16px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.ref-dialog .ref-bar button {
+  font-size: 16px;
+  padding: 0 2px 0 18px;
+}
+.ref-body {
+  padding: 12px 16px calc(16px + var(--safe-b));
+}
+.ref-body .input {
+  width: 100%;
+  font-size: 16px;
+  appearance: none;
+}
+.ref-parts {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.ref-parts .chip {
+  min-height: 38px;
+  font-size: 14px;
+  padding: 6px 15px;
+}
+.ref-switch {
+  display: flex;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 4px;
+}
+.ref-switch button {
+  flex: 1;
+  border-radius: 9px;
+}
+.ref-dialog .ref-switch button[aria-pressed='true'] {
+  background: var(--line);
+  color: var(--text);
+  font-weight: 650;
+}
+.ref-dialog .ref-switch button[aria-pressed='false'] {
+  color: var(--dim);
+}
+.ref-session {
+  margin: 4px 0 14px;
+}
+.ref-session .row-between {
+  font-size: 14px;
+  text-align: center;
+  gap: 2px;
+}
+.ref-session button {
+  white-space: nowrap;
+  padding: 0 5px;
+}
+.ref-session button:disabled {
+  color: var(--dim);
+  opacity: 0.42;
+  cursor: default;
+}
+.ref-totals {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.ref-totals b {
+  font-size: 20px;
+  color: var(--accent);
+}
+.ref-exercise > .dim {
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+.ref-exercise .row-between {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ref-exercise strong small {
+  font-weight: 400;
+  color: var(--dim);
+  font-size: 12px;
+}
+.ref-exercise .row-between > span {
+  font-size: 13px;
+  color: var(--accent);
+}
+.ref-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(138px, 100%), 1fr));
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: 15px;
+}
+.ref-sets li {
+  background: var(--card-2);
+  padding: 9px 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-radius: 9px;
+  font-weight: 550;
+}
+.ref-sets li > span {
+  color: var(--dim);
+  font-size: 12px;
+  min-width: 14px;
+  text-align: center;
+  font-weight: 400;
+}
+.ref-sets li div {
+  border-left: 1px solid #394456;
+  padding-left: 8px;
+}
+.ref-sets .ref-check {
+  color: #ffc59f;
+  background: #ff844e12;
+}
+.entry .ref-sets {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.ref-sets li.ref-wide {
+  grid-column: 1/-1;
+}
+.ref-sets .ref-check small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}

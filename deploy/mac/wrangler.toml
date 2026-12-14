@@ -1,0 +1,16 @@
+name = "gym-sport-personal"
+main = "worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "VAULT"
+class_name = "TrainingVault"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TrainingVault"]
+
+[assets]
+directory = "./static"

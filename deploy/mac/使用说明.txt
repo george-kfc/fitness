@@ -1,0 +1,14 @@
+Gym Sport 个人版 · Mac 部署与更新
+
+1. 解压到下载目录。在「终端」中运行
+   cd ~/Downloads/GymSport-Mac && /bin/bash Install.command
+   如果移动过文件夹，可在终端键入 /bin/bash 和一个空格，将 Install.command 拖进去再按回车。
+2. 使用自己的 Cloudflare 账号授权官方 Wrangler。若提示首次申请 workers.dev 子域名，选 Y，填写独特的英文和数字组合。请勿开通付费产品。
+3. 第一次部署会生成同步密钥并复制到剪贴板。请立即在 Apple「密码」中保存，勿分享给任何人。之后复制其他内容清除剪贴板中的密钥。以后更新不会重新生成。
+4. iPhone 用 Safari 打开终端里显示的固定网址，分享 → 添加到主屏幕。从主屏幕图标进入「设置 → 私人云备份」，输入同步密钥并连接。以后换设备沿用原网址和同一密钥。不要在原作者的网站输入。
+5. 如果原来已经在其他网址记录过训练，先从原应用导出 JSON，再在新网站导入。导入会替换本机数据。历史版本在私人云备份中下载，核对后用「导入备份」恢复。建议每月另存一份到 iCloud 云盘。
+6. 更新前先核对同步时间并导出备份。使用相同 Cloudflare 账户、同一 Worker 名称和存储绑定运行新版。不要删除 Worker 或 Durable Object。不要反复新建站点。
+7. 部署工具只在 Mac 运行。若不再需要本机 Wrangler 登录，可在本目录执行 ./node_modules/.bin/wrangler logout，或在 Cloudflare 管理已授权应用。不会退出手机上的同步。同步密钥仅用于本网站，不是 Cloudflare API 令牌。
+8. 同步在应用打开时执行，保留最近 30 个成功写入版本。未结束的训练仅保存在本机。云端单个版本上限约 1.7 MB，查看「已同步」确认上传。服务使用 Cloudflare Workers 和 SQLite Durable Objects，受 Cloudflare 免费配额及实际网络可用性限制。
+
+更新已部署的个人版时，使用新版文件夹内的 Update.command。它会先检查同名 Worker 是否已有 SYNC_KEY，再用相同绑定更新。若检查失败就会停止，不会生成新密钥。

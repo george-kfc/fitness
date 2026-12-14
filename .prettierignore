@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+**/.wrangler/**
+package-lock.json
+docs
+*.md
+backend/.worker-under-test.mjs
