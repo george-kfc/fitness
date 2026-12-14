@@ -1,10 +1,31 @@
-# Gym Sport
+<p align="center">
+  <img src="./public/icons/icon-512.png" width="96" height="96" alt="Gym Sport 荧光绿哑铃图标">
+</p>
 
-**一款能查到上次每一组重量和次数的中文健身记录工具。** 用手机浏览器就能记录训练，也可以添加到 iPhone 主屏幕。训练中手动记组，或者练完后粘贴 GPT 整理的总结，两种记录都能在下次训练时查到。
+<h1 align="center">Gym Sport</h1>
+
+<p align="center">
+  <strong>上次练了几组、用了多重、每组做了几次，随时都能查。</strong><br>
+  训练时逐组记录，练完也能导入 GPT 总结。支持添加到 iPhone 主屏幕。
+</p>
+
+<p align="center">
+  <a href="https://github.com/george-kfc/fitness/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/george-kfc/fitness?label=Release&amp;color=cbfa59"></a>
+  <img alt="PWA Installable" src="https://img.shields.io/badge/PWA-Installable-7355ba">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-8873ff">
+  <a href="./LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-56bd77"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/george-kfc/fitness/releases/latest"><strong>下载最新版</strong></a>
+  · <a href="#从一次训练开始">快速上手</a>
+  · <a href="#数据与隐私">数据与隐私</a>
+</p>
 
 Gym Sport 基于 [Mocas-12 的 GymGym](https://github.com/Mocas-12/gym-gym) 独立开发。感谢原作者开放源码，让训练记录、休息计时与历史分析有了扎实的基础。
 
-<p>
+<p align="center">
   <img src="docs/home.png" width="320" alt="Gym Sport 首页，显示本周训练和最近三个动作的末组重量">
   <img src="docs/reference.png" width="320" alt="按部位查看每个动作最后一次训练的逐组记录">
 </p>
