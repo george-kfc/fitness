@@ -1,3 +1,4 @@
+import { readCard } from './weight-card.js'
 // 由同源 Web Worker 在用户设备中读取截图，不调用任何图片上传接口。
 export async function readWeightImage(file) {
   const { createWorker, PSM } = await import('tesseract.js')
@@ -16,7 +17,9 @@ export async function readWeightImage(file) {
   }).then(async worker => {
     try {
       if (stopped) return ''
-      await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK })
+      const card = await readCard(file, worker, PSM).catch(() => '')
+      if (card) return card
+      await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK, tessedit_char_whitelist: '' })
       const { data } = await worker.recognize(file)
       return data.text.trim()
     } finally {

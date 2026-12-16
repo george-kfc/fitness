@@ -34,7 +34,7 @@ export default function WeightImport() {
       setMessage(
         found.rows.length
           ? '识别出 ' + found.rows.length + ' 天，请核对日期、单位和小数点。'
-          : '没找到完整记录。请截取带日期和单位的列表，或在下方修改文字。'
+          : '没找到完整记录。请保留日期、体重和单位，或在下方手动填写。'
       )
     } catch {
       setMessage('未能读取截图，请检查网络后重试，或在首页手动记录。')
@@ -73,7 +73,7 @@ export default function WeightImport() {
             {scanning ? '正在本机识别…' : '选择体重截图'}
           </button>
           <p className="dim small">
-            截取带日期、体重和单位的列表。首次需联网，截图只在本机识别。旧截图里的“今天”请改为实际日期。
+            蚂蚁阿福「身材管理」请保留右上角单位、日期和大号体重。也支持带单位的称重列表。首次需联网，截图只在本机识别。旧截图里的“今天”请改为实际日期。
           </p>
           {message && (
             <p className="accent small" role="status">
