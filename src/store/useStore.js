@@ -4,6 +4,7 @@ import { makeImport, signature } from '../lib/text-import.js'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { EXERCISES } from '../data/exercises.js'
+import { programTarget, targetText, templateKey } from '../data/programs.js'
 import { PRESET_ROUTINES } from '../data/routines.js'
 import { finalizeWorkout, prefillFor, withStats, rebuildStats } from '../lib/workout.js'
 import { nextTarget, DEFAULT_CFG } from '../lib/progression.js'
@@ -122,14 +123,25 @@ export const useStore = create(
           const ex = get()
             .allEx()
             .find(e => e.id === id)
-          const { sets, note, targetSec } = get().buildSets(id, routine?.cfg || null)
+          const built = get().buildSets(id, routine?.cfg || null)
+          const target = routine?.cfg?.scheme === 'none' && programTarget(routine, id)
+          const { targetSec } = built
+          // 不套用另一套方案的负重，避免把低次数的高重量直接预填到高次数组。
+          const sets = target
+            ? Array.from({ length: target.sets }, () => ({
+                kg: ex?.eq === '自重' ? 0 : null,
+                reps: target.min,
+                done: false,
+              }))
+            : built.sets
+          const note = target ? '目标 ' + targetText(target) + ' 休息' : built.note
           return {
             exId: id,
             name: ex?.n || id,
             type: ex?.type || 'reps',
             m: ex?.m || null,
             eq: ex?.eq || null,
-            restSec: ex?.rest ?? null,
+            restSec: target?.rest ?? ex?.rest ?? null,
             sup: supIndexOf(routine, id),
             sets,
             ...(targetSec != null ? { targetSec } : {}),
@@ -473,6 +485,34 @@ export const useStore = create(
       renameWorkout(name) {
         const { active } = get()
         if (active && name.trim()) set({ active: { ...active, name: name.trim() } })
+      },
+      installProgram(program, schedule = false) {
+        const { plan, routines } = get()
+        const added = []
+        const week = {}
+        for (const day of program.days) {
+          const key = templateKey(program, day)
+          let routine = routines.find(r => r.programKey === key)
+          if (!routine) {
+            routine = {
+              id: uid(),
+              programKey: key,
+              name: program.code + ' · ' + day.name,
+              exIds: day.items.map(t => t.id),
+              targets: Object.fromEntries(day.items.map(({ id, ...t }) => [id, t])),
+              supersets: [],
+              cfg: { ...DEFAULT_CFG(), scheme: 'none' },
+            }
+            added.push(routine)
+          }
+          week[day.weekday] = routine.id
+        }
+        if (added.length || schedule)
+          set({
+            routines: [...routines, ...added],
+            ...(schedule ? { plan: { ...plan, mode: 'week', week } } : {}),
+          })
+        return added.length
       },
       addRoutine(data) {
         const id = uid()

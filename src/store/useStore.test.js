@@ -1,3 +1,4 @@
+import { programs, byExercise, plannedSets } from '../data/programs.js'
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 vi.mock('../lib/sync.js', () => ({ pushData: vi.fn(), pullData: vi.fn() }))
 const backup = vi.hoisted(() => ({ value: null, records: new Map(), seq: 0 }))
@@ -315,4 +316,42 @@ it('批量导入体重保护当天已有记录，重复导入和无效日期不�
   expect(state().importWeights(data)).toBe(1)
   expect(state().importWeights(data)).toBe(0)
   expect(state().bodyweight.map(r => r.kg)).toEqual([70, 72])
+})
+
+describe('训练方案库', () => {
+  it('只加模板不动排课，再次加入不覆盖修改，按周排课保留轮换', () => {
+    const plan = state().plan
+    const p = programs.find(p => p.id === 'five')
+    expect(state().installProgram(p)).toBe(5)
+    expect(state().plan).toBe(plan)
+    const first = state().routines.find(r => r.programKey === 'five-1')
+    state().updateRoutine(first.id, { name: '我的胸日' })
+    expect(state().installProgram(p, true)).toBe(0)
+    expect(state().plan.week[1]).toBe(first.id)
+    expect(state().plan.week[5]).toBeUndefined()
+    expect(state().plan.rotation).toEqual(plan.rotation)
+    expect(state().routines.find(r => r.id === first.id).name).toBe('我的胸日')
+  })
+  it.each(programs)('$title 每个训练日可开始，计划量按主肌群汇总，不添加已完成组', p => {
+    const old = state().routines.length
+    state().installProgram(p, true)
+    expect(state().routines.length).toBe(old + p.days.length)
+    expect(Object.keys(state().plan.week)).toHaveLength(p.days.length)
+    let total = 0
+    for (const d of p.days) {
+      const r = state().routines.find(r => r.id === state().plan.week[d.weekday])
+      expect(new Set(r.exIds).size).toBe(d.items.length)
+      state().startWorkout(r.name, r.exIds, r.id)
+      for (const t of d.items) {
+        expect(byExercise.get(t.id).type).toBe('reps')
+        const e = state().active.entries.find(e => e.exId === t.id)
+        expect(e.restSec).toBe(t.rest)
+        expect(e.sets).toHaveLength(t.sets)
+        expect(e.sets.every(s => s.done === false && s.reps === t.min)).toBe(true)
+        total += t.sets
+      }
+    }
+    expect(plannedSets(p).reduce((s, [, n]) => s + n, 0)).toBe(total)
+    expect(state().workouts).toEqual([])
+  })
 })

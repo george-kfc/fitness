@@ -1,3 +1,4 @@
+import { targetText, programTarget } from '../data/programs.js'
 import DecimalInput from './DecimalInput.jsx'
 import { useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
@@ -33,6 +34,22 @@ export default function RoutineEdit({ id, onClose }) {
     scheme: 'none',
     ...routine.cfg,
   })
+  const [targets, setTargets] = useState(routine.targets || {})
+  const swap = (index, next) => {
+    const old = exIds[index]
+    if (!next || exIds.includes(next)) return
+    setExIds(exIds.map((v, i) => (i === index ? next : v)))
+    const updated = { ...targets }
+    if (updated[old]) updated[next] = updated[old]
+    delete updated[old]
+    setTargets(updated)
+  }
+  const alternatives = id => {
+    const current = list.find(e => e.id === id)
+    return current
+      ? list.filter(e => e.m === current.m && e.type === current.type && !exIds.includes(e.id))
+      : []
+  }
   const [picking, setPicking] = useState(false)
   const allEx = useStore(s => s.allEx)
   const list = allEx()
@@ -67,6 +84,9 @@ export default function RoutineEdit({ id, onClose }) {
     const data = {
       name: name.trim(),
       exIds,
+      ...(routine.targets
+        ? { targets: Object.fromEntries(Object.entries(targets).filter(([id]) => exIds.includes(id))) }
+        : {}),
       supersets: groups.filter(g => g.length > 1),
       cfg,
     }
@@ -95,7 +115,7 @@ export default function RoutineEdit({ id, onClose }) {
           </button>
         </div>
         <div className="sheet-body">
-          <p className="dim small">可只选一个部位。点 × 从模板移除动作，已完成的训练不受影响。</p>
+          <p className="dim small">替换会保留动作位置，请按新动作重新选重量。点 × 移除动作，不影响历史。</p>
           <div className="section-title">
             动作（{exIds.length}）{supCount ? ` · ${supCount} 组超级组` : ''}
           </div>
@@ -104,6 +124,24 @@ export default function RoutineEdit({ id, onClose }) {
               <span className="set-n">{i + 1}</span>
               <div className="grow">
                 <div>{nameOf(eid)}</div>
+                {cfg.scheme === 'none' && programTarget({ targets }, eid) && (
+                  <div className="dim small">{targetText(targets[eid])}</div>
+                )}
+                {alternatives(eid).length > 0 && (
+                  <select
+                    className="swap-ex"
+                    aria-label={'替换' + nameOf(eid)}
+                    value=""
+                    onChange={event => swap(i, event.target.value)}
+                  >
+                    <option value="">同肌群替换</option>
+                    {alternatives(eid).map(ex => (
+                      <option key={ex.id} value={ex.id}>
+                        {ex.n} · {ex.eq}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 {i > 0 && (
                   <button
                     className={'chip sm' + (joins[i] ? ' on' : '')}
@@ -130,6 +168,9 @@ export default function RoutineEdit({ id, onClose }) {
           </button>
 
           <div className="section-title" style={{ marginTop: 6 }}>
+            {routine.targets && (
+              <p className="dim small">选「不加重」沿用方案组次。开启自动加重后改用下方规则。</p>
+            )}
             渐进规则 · <span className="accent">{cfgLabel(cfg)}</span>
           </div>
           <div className="row wrap" style={{ marginTop: 4 }}>

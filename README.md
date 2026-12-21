@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/george-kfc/fitness/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/george-kfc/fitness?label=Release&amp;color=cbfa59&amp;v=1.0.2"></a>
+  <a href="https://github.com/george-kfc/fitness/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/george-kfc/fitness?label=Release&amp;color=cbfa59&amp;v=1.1.0"></a>
   <img alt="PWA Installable" src="https://img.shields.io/badge/PWA-Installable-7355ba">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb">
   <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-8873ff">
@@ -30,7 +30,7 @@
   手机扫码即可使用，无需注册。iPhone 可用 Safari 打开，点「分享」→「添加到主屏幕」。
 </p>
 
-**[v1.0.2 更新日志](./CHANGELOG.md)** · 支持逐位输入小数重量。现在可以新建「胸日」等独立模板，也能只给本次训练改名。
+**[v1.1.0 更新日志](./CHANGELOG.md)** · 新增 [9 套训练方案](#训练方案库)、每周计划组数预览和同肌群动作替换。
 
 公开版默认把记录保存在当前设备的浏览器中。换手机或清除网站数据前，请先到「设置」导出备份。
 
@@ -60,6 +60,28 @@ Gym Sport 基于 [Mocas-12 的 GymGym](https://github.com/Mocas-12/gym-gym) 独�
 ```
 
 上面的示例共有 8 个正式组。「下次建议」会单独显示，不计入本次训练。文字在设备上解析，无需 GPT API 密钥，应用也不会读取聊天记录。
+
+## 训练方案库
+
+进入「计划 → 训练方案库」，按每周可练天数筛选。点「只加模板」可保留现有安排。选择「按周排课」并确认后，会切换到固定周计划，未列日期设为休息，保留已保存的模板、轮换列表和历史。
+
+| 每周频率 | 可选方案 |
+| --- | --- |
+| 2 练 | 全身双练 · 哑铃入门 |
+| 3 练 | 全身三练 · 45 分钟、谭成义 × 凯圣王三分化参考改编、经典推拉腿 |
+| 4 练 | PHUL 上下肢、胸背腿肩四分化 |
+| 5 练 | 独立胸日的部位五分化、PHAT 力量增肌 |
+| 6 练 | 阿诺德式三分化 |
+
+**怎样看组数**　每周计划量只计动作的主肌群，复合动作不重复计入辅助肌群。建议组数、次数和休息时间会带入训练页。重量按实际情况填写，完成后再勾选。
+
+**怎样替换动作**　在「计划」点模板的「改名 / 编辑」，选择「同肌群替换」并保存。动作位置和方案组次保留。不同器械的负重不可直接换算，请重新选择合适的重量。
+
+### 资料与设计参考
+
+- 谭成义 × 凯圣王方案参考[公开动作整理](https://github.com/lipoproteins/tan-kai-fitness-perspective/blob/HEAD/references/joint-three-day-split.md)与[另一份训练手册](https://github.com/Jmdyy/KaishengwangXTanchengyi)。未直接核对原视频。两个整理版本的部分动作有差异，Gym Sport 依照内置动作库调整了动作并自行编排组次，非本人授权课程。
+- 其他方案参考 [Liftosaur 公开训练库](https://github.com/astashov/liftosaur/tree/HEAD/programs/builtin)中的全身交替、推拉腿、PHUL、PHAT、部位分化和 Arnold Split 结构，训练量与时长为本应用建议。时长受休息和器械等待影响。
+- 方案预览与替换功能借鉴 [Liftosaur](https://github.com/astashov/liftosaur) 和 [GymCoach](https://github.com/gymcoach-app/gymcoach) 的使用方式，沿用 Gym Sport 的训练记录与计时功能。
 
 ## 与 GymGym 1.3.1 相比
 

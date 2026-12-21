@@ -28,6 +28,7 @@ export const EXERCISES = [
   E('chinup', '反手引体向上', '背', '自重', 'reps', 120),
   E('inv-row', '澳式划船（低杠划船）', '背', '自重', 'reps', 90),
   E('lat-pulldown', '高位下拉', '背', '器械', 'reps', 90),
+  E('single-pulldown', '单臂绳索下拉', '背', '绳索', 'reps', 90),
   E('close-pulldown', '窄距高位下拉', '背', '器械', 'reps', 90),
   E('rev-pulldown', '反手高位下拉', '背', '器械', 'reps', 90),
   E('barbell-row', '杠铃划船', '背', '杠铃', 'reps', 120),
@@ -77,6 +78,7 @@ export const EXERCISES = [
   E('bench-dip', '凳上臂屈伸', '手臂', '自重', 'reps', 60),
   E('diamond-pushup', '钻石俯卧撑', '手臂', '自重', 'reps', 60),
   /* ---- 腿 ---- */
+  E('goblet-squat', '高脚杯深蹲', '腿', '哑铃', 'reps', 90),
   E('squat', '深蹲', '腿', '杠铃', 'reps', 150),
   E('front-squat', '前蹲', '腿', '杠铃', 'reps', 135),
   E('box-squat', '箱式深蹲', '腿', '杠铃', 'reps', 135),

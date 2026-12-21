@@ -174,7 +174,7 @@ async function fresh(seed, context) {
   await p.locator('.pick').filter({ hasText: '杠铃卧推' }).first().click()
   await p.locator('.sheet-head button:has-text("完成")').click()
   await p.getByText('保存模板').click()
-  await p.locator('button.card:has-text("胸日")').click()
+  await p.locator('button.card-open:has-text("胸日")').click()
   await p.getByLabel('模板名称').fill('胸部 A')
   await p.getByText('保存模板').click()
   await p.locator('.plan-day').first().getByText('胸部 A').click()
@@ -203,6 +203,39 @@ async function fresh(seed, context) {
       snapshot.active.entries[0].sets[0].kg === 12.05 &&
       snapshot.routines.some(r => r.name === '胸部 A') &&
       snapshot.routines.some(r => r.name === '推日 · 胸肩三头')
+  )
+  await p.close()
+}
+{
+  const p = await fresh({})
+  await p.click('.tabbar >> text=计划')
+  await p.locator('.program-entry').click()
+  await p.getByText('3 练', { exact: true }).click()
+  check('方案库按频率筛选', (await p.locator('.program-item').count()) === 3)
+  await p.locator('.program-item').filter({ hasText: '谭成义' }).click()
+  check('方案预览', (await p.locator('.prescription').count()) === 15)
+  await p.getByText('只加模板', { exact: true }).click()
+  await p.locator('button.card:has-text("联合 · 推")').click()
+  await p.getByLabel('替换杠铃卧推', { exact: true }).selectOption('db-bench')
+  await p.getByText('保存模板').click()
+  await p.locator('.program-entry').click()
+  await p.locator('.program-item').filter({ hasText: '谭成义' }).click()
+  await p.getByText('按周排课', { exact: true }).click()
+  await p.reload({ waitUntil: 'networkidle' })
+  check(
+    '再次排课不重复添加',
+    (await p.locator('.plan-day').first().locator('.on:has-text("联合 · 推")').count()) === 1 &&
+      (await p.locator('button.card:has-text("联合 · 推")').count()) === 1
+  )
+  await p.click('.tabbar >> text=首页')
+  await p.click('.start-card:has-text("联合 · 推")')
+  const first = p.locator('.entry').first()
+  await first.waitFor()
+  check(
+    '替换后任务保留组次和休息',
+    (await first.innerText()).includes('平板哑铃卧推') &&
+      (await first.locator('.set-row').count()) === 3 &&
+      (await first.locator('.target-note').innerText()).includes('120 秒')
   )
   await p.close()
 }

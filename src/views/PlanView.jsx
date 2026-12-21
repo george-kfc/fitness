@@ -1,3 +1,4 @@
+import ProgramLibrary from '../components/ProgramLibrary.jsx'
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { rotationNext, DISPLAY_DAYS, WEEKDAY_CN } from '../lib/plan.js'
@@ -23,6 +24,7 @@ export default function PlanView() {
   return (
     <div className="page">
       <h1 className="h1">计划</h1>
+      <ProgramLibrary />
       <div className="row-between">
         <h2 className="h2">训练模板</h2>
         <button className="btn primary sm" onClick={() => setEditing({ id: null })}>
