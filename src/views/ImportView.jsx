@@ -1,3 +1,4 @@
+import DecimalInput from '../components/DecimalInput.jsx'
 import { useState } from 'react'
 import { parseTraining, promptText } from '../lib/text-import.js'
 import { localDate } from '../lib/dates.js'
@@ -201,18 +202,14 @@ export default function ImportView() {
                     )}
                     {s.partial && r.type === 'reps' && (
                       <div className="missing-fields">
-                        <input
+                        <DecimalInput
                           aria-label={r.name + '第' + (j + 1) + '组重量'}
                           className="input"
-                          inputMode="decimal"
-                          type="number"
-                          step="any"
-                          min={0}
                           placeholder="kg"
                           value={s.kg ?? ''}
-                          onChange={e =>
+                          onNumber={n =>
                             updateSet({
-                              kg: e.target.value === '' ? undefined : Number(e.target.value),
+                              kg: n ?? undefined,
                               lb: undefined,
                             })
                           }

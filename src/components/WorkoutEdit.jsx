@@ -1,3 +1,4 @@
+import DecimalInput from './DecimalInput.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -173,35 +174,25 @@ export default function WorkoutEdit({ workout, onClose }) {
                           }))
                         }
                       />
-                      <input
+                      <DecimalInput
                         className="input set-input"
-                        inputMode="decimal"
                         placeholder="速度"
                         value={s.speed ?? ''}
-                        onChange={e =>
+                        onNumber={n =>
                           patchEntry(i, en2 => ({
                             ...en2,
-                            sets: en2.sets.map((x, k) =>
-                              k === j
-                                ? { ...x, speed: e.target.value === '' ? null : parseFloat(e.target.value) }
-                                : x
-                            ),
+                            sets: en2.sets.map((x, k) => (k === j ? { ...x, speed: n } : x)),
                           }))
                         }
                       />
-                      <input
+                      <DecimalInput
                         className="input set-input"
-                        inputMode="decimal"
                         placeholder="坡度"
                         value={s.incl ?? ''}
-                        onChange={e =>
+                        onNumber={n =>
                           patchEntry(i, en2 => ({
                             ...en2,
-                            sets: en2.sets.map((x, k) =>
-                              k === j
-                                ? { ...x, incl: e.target.value === '' ? null : parseFloat(e.target.value) }
-                                : x
-                            ),
+                            sets: en2.sets.map((x, k) => (k === j ? { ...x, incl: n } : x)),
                           }))
                         }
                       />
@@ -226,12 +217,11 @@ export default function WorkoutEdit({ workout, onClose }) {
                     />
                   ) : (
                     <>
-                      <input
+                      <DecimalInput
                         className="input set-input"
-                        inputMode="decimal"
                         placeholder="kg"
                         value={s.kg ?? ''}
-                        onChange={e =>
+                        onNumber={n =>
                           patchEntry(i, en2 => ({
                             ...en2,
                             sets: en2.sets.map((x, k) =>
@@ -239,7 +229,7 @@ export default function WorkoutEdit({ workout, onClose }) {
                                 ? {
                                     ...x,
                                     lb: undefined,
-                                    kg: e.target.value === '' ? null : parseFloat(e.target.value),
+                                    kg: n,
                                   }
                                 : x
                             ),

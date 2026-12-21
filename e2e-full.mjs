@@ -165,6 +165,47 @@ async function fresh(seed, context) {
   )
   await p.close()
 }
+{
+  const p = await fresh({})
+  await p.click('.tabbar >> text=计划')
+  await p.getByText('＋ 新建模板').click()
+  await p.getByLabel('模板名称').fill('胸日')
+  await p.getByText('＋ 添加动作').click()
+  await p.locator('.pick').filter({ hasText: '杠铃卧推' }).first().click()
+  await p.locator('.sheet-head button:has-text("完成")').click()
+  await p.getByText('保存模板').click()
+  await p.locator('button.card:has-text("胸日")').click()
+  await p.getByLabel('模板名称').fill('胸部 A')
+  await p.getByText('保存模板').click()
+  await p.locator('.plan-day').first().getByText('胸部 A').click()
+  await p.reload({ waitUntil: 'networkidle' })
+  check(
+    'C5 新模板改名后可独立排课',
+    (await p.locator('.plan-day').first().locator('.on:has-text("胸部 A")').count()) === 1
+  )
+  await p.click('.tabbar >> text=首页')
+  await p.click('.start-card:has-text("胸部 A")')
+  await p.locator('.entry').first().waitFor()
+  check('C6 胸日只含自选动作', (await p.locator('.entry').count()) === 1)
+  const weight = p.locator('.set-input').first()
+  await weight.fill('')
+  await weight.pressSequentially('12.05')
+  await weight.blur()
+  check('C7 逐字输入小数保持精度', (await weight.inputValue()) === '12.05')
+  p.removeAllListeners('dialog')
+  p.once('dialog', d => d.accept('今天练胸'))
+  await p.getByText('改名', { exact: true }).click()
+  await p.reload({ waitUntil: 'networkidle' })
+  const snapshot = await p.evaluate(() => JSON.parse(localStorage.gym_gym_v1).state)
+  check(
+    'C8 本次名称与模板独立，刷新后保留重量',
+    snapshot.active.name === '今天练胸' &&
+      snapshot.active.entries[0].sets[0].kg === 12.05 &&
+      snapshot.routines.some(r => r.name === '胸部 A') &&
+      snapshot.routines.some(r => r.name === '推日 · 胸肩三头')
+  )
+  await p.close()
+}
 function page2count(p, sel) {
   return p.locator(sel).first().textContent()
 }

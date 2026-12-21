@@ -9,7 +9,7 @@ export default function SchemeRow({ onApply, kgLabel = 'kg' }) {
   const apply = () => {
     const n = parseInt(sets),
       r = parseInt(reps),
-      w = parseFloat(kg)
+      w = Number(kg.normalize('NFKC').replace(/[,。]/g, '.'))
     if (!(n > 0 && n <= 30 && r > 0 && r <= 500)) return
     onApply(n, r, Number.isFinite(w) ? w : 0)
     setSets('')

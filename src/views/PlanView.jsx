@@ -23,6 +23,31 @@ export default function PlanView() {
   return (
     <div className="page">
       <h1 className="h1">计划</h1>
+      <div className="row-between">
+        <h2 className="h2">训练模板</h2>
+        <button className="btn primary sm" onClick={() => setEditing({ id: null })}>
+          ＋ 新建模板
+        </button>
+      </div>
+      <p className="dim small">想单独练胸？新建「胸日」，只添加胸部动作，再安排到下方的训练日。</p>
+      {routines.map(r => (
+        <button key={r.id} className="card card-open" onClick={() => setEditing({ id: r.id })}>
+          <div className="row-between">
+            <div>
+              <div className="card-title">{r.name}</div>
+              <div className="dim small">
+                {r.exIds.length} 个动作 · {cfgLabel(r.cfg)}
+                {r.supersets?.length ? ` · ${r.supersets.length} 组超级组` : ''}
+              </div>
+            </div>
+            <span className="accent small" style={{ flexShrink: 0 }}>
+              改名 / 编辑 ›
+            </span>
+          </div>
+        </button>
+      ))}
+
+      <div className="section-title">训练安排</div>
 
       <div className="card">
         <div className="row" style={{ marginTop: 0 }}>
@@ -66,7 +91,7 @@ export default function PlanView() {
                     className={'chip sm' + (plan.week?.[d] === r.id ? ' on' : '')}
                     onClick={() => assignDay(d, r.id)}
                   >
-                    {r.name.split(' ')[0]}
+                    {r.name}
                   </button>
                 ))}
               </div>
@@ -97,30 +122,14 @@ export default function PlanView() {
               .filter(r => !plan.rotation.includes(r.id))
               .map(r => (
                 <button key={r.id} className="chip sm" onClick={() => setRotation([...plan.rotation, r.id])}>
-                  ＋ {r.name.split(' ')[0]}
+                  ＋ {r.name}
                 </button>
               ))}
           </div>
         </div>
       )}
 
-      <div className="section-title">训练模板</div>
-      {routines.map(r => (
-        <button key={r.id} className="card card-open" onClick={() => setEditing(r.id)}>
-          <div className="row-between">
-            <div>
-              <div className="card-title">{r.name}</div>
-              <div className="dim small">
-                {r.exIds.length} 个动作 · {cfgLabel(r.cfg)}
-                {r.supersets?.length ? ` · ${r.supersets.length} 组超级组` : ''}
-              </div>
-            </div>
-            <span className="chev">›</span>
-          </div>
-        </button>
-      ))}
-
-      {editing && <RoutineEdit id={editing} onClose={() => setEditing(null)} />}
+      {editing && <RoutineEdit id={editing.id} onClose={() => setEditing(null)} />}
     </div>
   )
 }

@@ -470,6 +470,15 @@ export const useStore = create(
       setRotation(rotation) {
         set({ plan: { ...get().plan, rotation } })
       },
+      renameWorkout(name) {
+        const { active } = get()
+        if (active && name.trim()) set({ active: { ...active, name: name.trim() } })
+      },
+      addRoutine(data) {
+        const id = uid()
+        set({ routines: [...get().routines, { ...data, id }] })
+        return id
+      },
       updateRoutine(id, patch) {
         set({ routines: get().routines.map(r => (r.id === id ? { ...r, ...patch } : r)) })
       },

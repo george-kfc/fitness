@@ -33,6 +33,8 @@ export const DEFAULT_CFG = () => ({
   maxSec: 120,
 })
 
+/** 加重时保留用户设定的分数重量 @param {number} v */
+const roundLoad = v => Math.round(v * 1000) / 1000
 /** 取 0.5kg 步长最近值 @param {number} v @returns {number} */
 export const round05 = v => Math.round(v * 2) / 2
 /** 按 pct 比例减载（默认 -10%）并取 0.5kg 步长 @param {number} kg @param {number} [pct] @returns {number} */
@@ -109,7 +111,7 @@ export function nextTarget(cfg, workouts, exId) {
     const reps = /** @type {number} */ (cfg.reps)
     if (last.every(s => repsOf(s) >= reps)) {
       return {
-        kg: round05(kg + /** @type {number} */ (cfg.inc)),
+        kg: roundLoad(kg + /** @type {number} */ (cfg.inc)),
         reps,
         note: `上次 ${last.length} 组全部 ≥${reps} 次 → 加重 ${cfg.inc}kg`,
       }
@@ -127,13 +129,13 @@ export function nextTarget(cfg, workouts, exId) {
     if (last.every(s => repsOf(s) >= reps)) {
       const lastSet = repsOf(last[last.length - 1])
       if (lastSet >= reps + 2) {
-        const up = round05(
+        const up = roundLoad(
           kg + /** @type {number} */ (cfg.inc) + /** @type {number} */ (cfg.bonusInc || cfg.inc)
         )
         return { kg: up, reps, note: `全中且最后一组冲到 ${lastSet} 次 → 双倍加重到 ${up}kg` }
       }
       return {
-        kg: round05(kg + /** @type {number} */ (cfg.inc)),
+        kg: roundLoad(kg + /** @type {number} */ (cfg.inc)),
         reps,
         note: `全部 ≥${reps} 次 → 加重 ${cfg.inc}kg`,
       }
@@ -160,7 +162,7 @@ export function nextTarget(cfg, workouts, exId) {
     }
     if (allMax && n >= setsMax) {
       return {
-        kg: round05(kg + inc),
+        kg: roundLoad(kg + inc),
         reps: min,
         sets: setsTarget,
         note: `组数加满仍全中 → 加重 ${inc}kg，回到 ${setsTarget} 组 × ${min} 次`,
@@ -204,7 +206,11 @@ export function nextTarget(cfg, workouts, exId) {
   const max = /** @type {number} */ (cfg.max)
   const inc = /** @type {number} */ (cfg.inc)
   if (last.every(s => repsOf(s) >= max)) {
-    return { kg: round05(kg + inc), reps: min, note: `上次全部 ≥${max} 次 → 加重 ${inc}kg，次数回到 ${min}` }
+    return {
+      kg: roundLoad(kg + inc),
+      reps: min,
+      note: `上次全部 ≥${max} 次 → 加重 ${inc}kg，次数回到 ${min}`,
+    }
   }
   if (last.some(s => repsOf(s) < min)) {
     const d = deloadKg(kg)

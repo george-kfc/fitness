@@ -1,7 +1,8 @@
+import DecimalInput from './DecimalInput.jsx'
 import { useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import ExercisePicker from './ExercisePicker.jsx'
-import { SCHEMES } from '../lib/progression.js'
+import { DEFAULT_CFG, SCHEMES } from '../lib/progression.js'
 
 /* 模板的渐进规则展示文案 */
 export const cfgLabel = c =>
@@ -20,13 +21,16 @@ export const cfgLabel = c =>
 /* 模板编辑器：名称、动作列表（排序/超级组/独立休息）、渐进规则。
  * supersets 按「相邻行同组」建模：joins[i]=true 表示第 i 行与上一行同一超级组。 */
 export default function RoutineEdit({ id, onClose }) {
-  const routine = useStore(s => s.routines.find(r => r.id === id))
+  const existing = useStore(s => s.routines.find(r => r.id === id))
+  const routine = existing ?? { name: '', exIds: [] }
+  const addRoutine = useStore(s => s.addRoutine)
   const updateRoutine = useStore(s => s.updateRoutine)
   const [name, setName] = useState(routine.name)
   const [exIds, setExIds] = useState(routine.exIds)
   const [joins, setJoins] = useState(() => joinsFromGroups(routine.exIds, routine.supersets || []))
   const [cfg, setCfg] = useState({
-    ...{ scheme: 'none', inc: 2.5, reps: 8, min: 6, max: 10 },
+    ...DEFAULT_CFG(),
+    scheme: 'none',
     ...routine.cfg,
   })
   const [picking, setPicking] = useState(false)
@@ -57,13 +61,17 @@ export default function RoutineEdit({ id, onClose }) {
       exIds.includes(ex.id) ? prev.filter((_, k) => k !== exIds.indexOf(ex.id)) : [...prev, false]
     )
   }
+  const canSave = name.trim() && exIds.length > 0
   const save = () => {
-    updateRoutine(id, {
-      name: name.trim() || routine.name,
+    if (!canSave) return
+    const data = {
+      name: name.trim(),
       exIds,
       supersets: groups.filter(g => g.length > 1),
       cfg,
-    })
+    }
+    if (id) updateRoutine(id, data)
+    else addRoutine(data)
     onClose()
   }
 
@@ -71,17 +79,56 @@ export default function RoutineEdit({ id, onClose }) {
     <div className="sheet-mask top" onClick={onClose}>
       <div className="sheet tall" onClick={e => e.stopPropagation()}>
         <div className="sheet-head">
-          <input
-            className="input grow"
-            value={name}
-            onChange={e => setName(e.target.value)}
-            placeholder="模板名"
-          />
-          <button className="btn primary" onClick={save}>
+          <label className="grow" style={{ minWidth: 0 }}>
+            <span className="dim small">模板名称</span>
+            <input
+              className="input"
+              maxLength={40}
+              value={name}
+              onChange={e => setName(e.target.value)}
+              placeholder="例如 胸日"
+              style={{ width: '100%' }}
+            />
+          </label>
+          <button className="btn primary" disabled={!canSave} onClick={save}>
             保存
           </button>
         </div>
         <div className="sheet-body">
+          <p className="dim small">可只选一个部位。点 × 从模板移除动作，已完成的训练不受影响。</p>
+          <div className="section-title">
+            动作（{exIds.length}）{supCount ? ` · ${supCount} 组超级组` : ''}
+          </div>
+          {exIds.map((eid, i) => (
+            <div key={eid} className="edit-row">
+              <span className="set-n">{i + 1}</span>
+              <div className="grow">
+                <div>{nameOf(eid)}</div>
+                {i > 0 && (
+                  <button
+                    className={'chip sm' + (joins[i] ? ' on' : '')}
+                    style={{ marginTop: 4 }}
+                    onClick={() => setJoins(joins.map((v, k) => (k === i ? !v : v)))}
+                  >
+                    ↔ 与上一个组成超级组
+                  </button>
+                )}
+              </div>
+              <button className="icon-btn" onClick={() => move(i, -1)}>
+                ↑
+              </button>
+              <button className="icon-btn" onClick={() => move(i, 1)}>
+                ↓
+              </button>
+              <button className="icon-btn" aria-label={'移除' + nameOf(eid)} onClick={() => remove(i)}>
+                ✕
+              </button>
+            </div>
+          ))}
+          <button className="btn ghost block sm" onClick={() => setPicking(true)}>
+            ＋ 添加动作
+          </button>
+
           <div className="section-title" style={{ marginTop: 6 }}>
             渐进规则 · <span className="accent">{cfgLabel(cfg)}</span>
           </div>
@@ -203,41 +250,8 @@ export default function RoutineEdit({ id, onClose }) {
             </div>
           )}
 
-          <div className="section-title">
-            动作（{exIds.length}）{supCount ? ` · ${supCount} 组超级组` : ''}
-          </div>
-          {exIds.map((eid, i) => (
-            <div key={eid} className="edit-row">
-              <span className="set-n">{i + 1}</span>
-              <div className="grow">
-                <div>{nameOf(eid)}</div>
-                {i > 0 && (
-                  <button
-                    className={'chip sm' + (joins[i] ? ' on' : '')}
-                    style={{ marginTop: 4 }}
-                    onClick={() => setJoins(joins.map((v, k) => (k === i ? !v : v)))}
-                  >
-                    ↔ 与上一个组成超级组
-                  </button>
-                )}
-              </div>
-              <button className="icon-btn" onClick={() => move(i, -1)}>
-                ↑
-              </button>
-              <button className="icon-btn" onClick={() => move(i, 1)}>
-                ↓
-              </button>
-              <button className="icon-btn" onClick={() => remove(i)}>
-                ✕
-              </button>
-            </div>
-          ))}
-          <button className="btn ghost block sm" onClick={() => setPicking(true)}>
-            ＋ 添加动作
-          </button>
-
           <div className="row">
-            <button className="btn primary grow" onClick={save}>
+            <button className="btn primary grow" disabled={!canSave} onClick={save}>
               保存模板
             </button>
             <button className="btn ghost" onClick={onClose}>
@@ -255,15 +269,13 @@ function NumField({ label, value, step, onChange }) {
   return (
     <label className="num-field">
       <span className="dim small">{label}</span>
-      <input
+      <DecimalInput
         className="input"
-        inputMode="decimal"
+        inputMode={step < 1 ? 'decimal' : 'numeric'}
         value={value}
-        onChange={e => {
-          const v = parseFloat(e.target.value)
-          if (Number.isFinite(v)) onChange(v)
+        onNumber={v => {
+          if (v !== null && (step < 1 || Number.isInteger(v))) onChange(v)
         }}
-        step={step}
       />
     </label>
   )

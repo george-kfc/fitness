@@ -124,7 +124,16 @@ export default function WorkoutView() {
     <div className="page workout-page">
       <div className="workout-head">
         <div>
-          <div className="h2">{active.name}</div>
+          <button
+            className="h2"
+            style={{ textAlign: 'left', overflowWrap: 'anywhere' }}
+            onClick={() => {
+              const name = window.prompt('本次训练名称（不改变模板）', active.name)?.trim()
+              if (name) useStore.getState().renameWorkout(name)
+            }}
+          >
+            <span>{active.name}</span> <span className="accent small">改名</span>
+          </button>
           <div className="dim mono">{fmtElapsed(now - active.start)}</div>
         </div>
         <div className="row">

@@ -213,3 +213,8 @@ describe('边界', () => {
     expect(nextTarget(cfg, ws, 'bench').kg).toBe(55)
   })
 })
+
+it('保留小数加重幅度，不强制取整至半公斤', () => {
+  const ws = [w('bench', [{ kg: 12.5, reps: 10 }])]
+  expect(nextTarget({ ...cfg, inc: 1.25 }, ws, 'bench')).toMatchObject({ kg: 13.75 })
+})

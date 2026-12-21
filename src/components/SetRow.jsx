@@ -1,3 +1,4 @@
+import DecimalInput from './DecimalInput.jsx'
 import { useSwipeRow } from '../lib/use-swipe-row.js'
 
 /* 一组：按动作类型渲染输入（力量 kg×次 / 计时 秒 / 有氧 分-速-坡）。
@@ -17,15 +18,23 @@ export default function SetRow({
 }) {
   const { dx, dragging, handlers } = useSwipeRow({ onLeft: onDel, onRight: onCopy })
   const cycleRir = () => onUpdate({ rir: s.rir == null ? 4 : s.rir > 0 ? s.rir - 1 : null })
-  const num = (field, placeholder, mode = 'decimal') => (
-    <input
-      className="input set-input"
-      inputMode={mode}
-      placeholder={placeholder}
-      value={s[field] ?? ''}
-      onChange={e => onUpdate({ [field]: e.target.value === '' ? null : parseFloat(e.target.value) })}
-    />
-  )
+  const num = (field, placeholder, mode = 'decimal') =>
+    mode === 'decimal' ? (
+      <DecimalInput
+        className="input set-input"
+        placeholder={placeholder}
+        value={s[field]}
+        onNumber={n => onUpdate({ [field]: n })}
+      />
+    ) : (
+      <input
+        className="input set-input"
+        inputMode={mode}
+        placeholder={placeholder}
+        value={s[field] ?? ''}
+        onChange={e => onUpdate({ [field]: e.target.value === '' ? null : parseFloat(e.target.value) })}
+      />
+    )
 
   return (
     <div className="swipe-wrap">

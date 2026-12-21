@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/george-kfc/fitness/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/george-kfc/fitness?label=Release&amp;color=cbfa59"></a>
+  <a href="https://github.com/george-kfc/fitness/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/george-kfc/fitness?label=Release&amp;color=cbfa59&amp;v=1.0.2"></a>
   <img alt="PWA Installable" src="https://img.shields.io/badge/PWA-Installable-7355ba">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb">
   <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-8873ff">
@@ -30,7 +30,7 @@
   手机扫码即可使用，无需注册。iPhone 可用 Safari 打开，点「分享」→「添加到主屏幕」。
 </p>
 
-**[v1.0.1 更新日志](./CHANGELOG.md)** · 新增蚂蚁阿福「身材管理」截图识别，自动读取日期、大号体重和选中的单位。
+**[v1.0.2 更新日志](./CHANGELOG.md)** · 支持逐位输入小数重量。现在可以新建「胸日」等独立模板，也能只给本次训练改名。
 
 公开版默认把记录保存在当前设备的浏览器中。换手机或清除网站数据前，请先到「设置」导出备份。
 
