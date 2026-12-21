@@ -1,4 +1,4 @@
-const PRECACHE_LIST = ["./","./assets/body-paths-CiI6H2GH.js","./assets/index-CLjiY6Tf.css","./assets/index-Cj0Ycun4.js","./assets/src-DNAr003S.js","./manifest.webmanifest","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png"]
+const PRECACHE_LIST = ["./","./assets/body-paths-CiI6H2GH.js","./assets/index-C-6CvtBY.css","./assets/index-vpT1lkee.js","./assets/src-CCEoR5t_.js","./manifest.webmanifest","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png"]
 /* 极简 Service Worker：导航请求网络优先（发新版即拿到最新），静态资源缓存优先。
  * 目的有二：让 Android/Chrome 满足可安装条件（触发原生安装框），以及离线打开。 */
 /* global PRECACHE_LIST */
